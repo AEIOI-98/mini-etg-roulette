@@ -676,3 +676,35 @@ drew red 23 so the recording shows a positive payout. Its first wager was
 refunded to 1,000, the next wager settled to 1,010 on reboot, and another reboot
 showed Already paid at 1,010. The GIF captions and enlarged OLED use frames from
 that session. [Wokwi recording](images/wokwi-recovery.gif)
+
+## 2026-12-13 — Disabled betting in saved browser sessions
+
+The user reported that the live page loaded but betting was disabled or frozen.
+A fresh public session worked. A second tab was read-only with no way to request
+control, and an actual WASM simulation filled the bounded journal after 356
+rounds. Reload recovered outstanding stakes but could not free journal capacity.
+
+Added a voluntary tab handoff under the existing exclusive Web Lock. The former
+writer is destroyed before the requested tab recovers the journal. Frozen or
+older tabs must be closed; the page explains that instead of stealing the lock.
+Added journal download and a confirmed new-demo action. Reset preserves one
+local backup, refuses to proceed if that backup cannot be written, and restores
+the previous ledger if fresh initialization fails. The C++ engine still decides
+all bets, refunds and payouts, and initializes the fresh demo credits.
+
+Independent review caught stale wheel state when a new demo reused round 1,
+detached presenters after a failed reset, a pending lock-acquisition race, and
+a takeover request arriving during reset. New table epochs recreate presenters
+in writers and mirrors, lock callbacks recheck eligibility, and reset queues a
+handoff until its storage work finishes. Module loading no longer delays release
+of a writer that has relinquished control.
+
+The eight native/WASM and player checks and four storage checks passed. Browser
+regressions exercise a targeted three-tab handoff, the actual exhausted journal,
+reset cancellation, backup quota failure, failed initialization and retry, and
+new round-1 wheel state in both tabs. The existing full-round and hit-target
+checks caught an added-toolbar height regression at laptop size; placing the
+controls in the existing header corrected it. The writer-close test advances
+its paused browser clock to exercise the new reconnect timer. TypeScript,
+production bundling and whitespace checks passed; the 1280×720 rendering was
+also inspected. All four Chrome browser cases passed together on the final bundle.
