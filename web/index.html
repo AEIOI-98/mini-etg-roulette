@@ -11,7 +11,13 @@
     <a class="brand" href="#/play" aria-label="Orbit Table home"><span class="orbit-mark" aria-hidden="true">◉</span> Orbit Table</a>
     <nav aria-label="Console"><a href="#/play">Player terminal</a><a href="#/operator">Operator</a></nav>
     <span class="connection" role="status">Connecting</span>
+    <div class="session-controls" aria-label="Saved demo controls">
+      <button id="take-control" type="button" hidden>Use this tab</button>
+      <button id="save-journal" type="button" hidden>Save journal</button>
+      <button id="new-demo" type="button" hidden>Start new demo</button>
+    </div>
   </header>
+  <div id="session-help" hidden>Connecting to the saved table…</div>
   <div id="notice" role="status" hidden></div>
   <main id="screen"><p class="waiting">Loading the table engine…</p></main>
   <script type="module" src="/src/main.ts"></script>

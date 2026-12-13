@@ -44,6 +44,12 @@ eight seats, the numbered event log and live charts. For a quick recovery demo,
 place a chip and reload while bets are open. The journal records the void and
 returns the stake. [Build instructions and walkthrough](docs/PHASE_3B_GUIDE.md)
 
+If betting is disabled and the header says **Read-only mirror**, click **Use this
+tab**. Close the other demo tab if it is frozen or still running an older version.
+If the saved table is paused or out of demo credits, **Start new demo** resets
+the table to 1,000 credits per seat after confirmation and preserves the previous
+journal as a local backup. **Save journal** downloads a separate copy.
+
 ## Run the desktop simulator
 
 From this repository, with Python 3 and a C++17 compiler installed:

@@ -32,8 +32,13 @@ Use **Reload & recover** while betting is open to see the round refunded. Reload
 after the engine reaches Result to complete the recorded payout. Reload again
 during Payout to see the same meters. The event journal, results and RTP history
 survive a page reload. A second tab displays the writer's live view and takes
-over when the writer tab closes. Routing between screens within the writer tab
-preserves the same session.
+over when the writer tab closes. Click **Use this tab** in a read-only mirror to
+request control without closing the writer. The old writer destroys its C++
+session before releasing the exclusive lock; the new writer recovers the saved
+round, refunding outstanding wagers or completing a recorded payout once.
+If the original tab is frozen or running an older version, close it to release
+the lock. A mirror never forcibly steals control from a running writer.
+Routing between screens within the writer tab preserves the same session.
 
 ## How a click reaches C++
 
@@ -70,6 +75,18 @@ of the saved value and can be used even when the quota has been reached.
 Storage errors pause the table and leave the last successful commit available.
 Malformed saves display an error. This demonstrates recovery from a browser
 reload. Browser storage settings and eviction determine the lifetime of the save.
+
+When the journal is full, reloading can recover outstanding stakes but cannot
+create more journal space. Use **Save journal** to download the saved base64
+envelope, then **Start new demo** to confirm a fresh table. This resets all bets,
+balances, history and charts, and C++ initializes each seat with 1,000 demo
+credits. Before resetting, the writer saves the complete previous envelope to
+`mini-etg-roulette.journal.backup.v1` in localStorage. Each reset replaces that
+single backup, so download journals you want to keep. If saving the backup
+fails, the current table is left untouched. If initialization fails, the writer
+attempts to restore the previous journal; the backup remains available even if
+browser storage stops accepting writes. The exclusive lock is held throughout
+the reset. These controls are also available when you run out of demo credits.
 
 The RTP chart divides cumulative gross returns by settled stakes. Its reference
 uses the actual stake mix and the shared Lucky math. A void or cancellation adds

@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible,select:focus-visible {
 .mast {
   min-height: 60px;
   display: flex;
-  gap: clamp(16px,4vw,80px);
+  gap: clamp(12px,2vw,40px);
   align-items: center;
   padding: 0 clamp(15px,3vw,60px);
   border-bottom: 1px solid var(--line);
@@ -142,8 +142,38 @@ button:focus-visible,a:focus-visible,select:focus-visible {
   min-width: 0;
 }
 
+.session-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#session-help {
+  padding: 9px 3vw;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.session-controls button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.session-controls button:disabled {
+  opacity: .6;
+}
+
 @media(max-width:620px) {
   .mast {
+    flex-wrap: wrap;
     gap: 14px;
     padding: 0 10px;
   }
